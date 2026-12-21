@@ -4,8 +4,5 @@ import tailwindcss from '@tailwindcss/vite'
 import VueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
-  devtools: {
-    apply: 'serve',
-  },
   plugins: [tailwindcss(), VueDevTools(), vue()],
 })
