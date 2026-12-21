@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import VueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
+  base: '/klog/',
   plugins: [tailwindcss(), VueDevTools(), vue()],
 })
