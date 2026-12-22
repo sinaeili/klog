@@ -71,7 +71,7 @@
   .sheet-head { @apply mb-[18px] flex items-center justify-between; }
   .sheet h2 { @apply text-[21px]; }
   .close-btn { @apply text-[23px]; }
-  .search-box { @apply flex h-[43px] items-center gap-2 rounded-[11px] border border-[#34353c] bg-[#111216] px-3 text-[#8d9098] focus-within:border-[#d99852]; }
+  .search-box { @apply flex h-[43px] mb-2 items-center gap-2 rounded-[11px] border border-[#34353c] bg-[#111216] px-3 text-[#8d9098] focus-within:border-[#d99852]; }
   .search-box span { @apply text-[22px]; }
   .search-box input { @apply w-full border-0 bg-transparent text-[13px] text-[#f4f5f7] outline-none; }
   .amount-row { @apply flex items-center justify-between py-[15px] text-[11px] text-[#a2a4ac]; }
@@ -131,6 +131,10 @@
   .sheet { @apply max-h-[90vh] rounded-[23px] border-b; }
   .sheet-grabber { @apply hidden; }
   .app-shell { @apply pt-3; }
+}
+
+@media (max-width: 649px) {
+  input:not([type="checkbox"]), select, textarea { font-size: 16px; }
 }
 
 @media (max-width: 430px) {
