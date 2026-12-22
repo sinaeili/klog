@@ -8,7 +8,7 @@ const emit = defineEmits<{ remove: [id: string]; edit: [id: string]; add: [] }>(
 <template>
   <div v-if="entries.length" class="food-list">
     <article v-for="item in entries" :key="item.id" class="food-item" @click="emit('edit', item.id)">
-        <div class="food-dot">◦</div>
+        <div>|</div>
         <div class="food-info"><strong>{{ item.name }}</strong><span>{{ item.quantityLabel || `${item.amount} × ${item.serving}` }} <i>·</i> {{ item.protein }}g protein <i>·</i> {{ item.carbs }}g carbs</span></div>
         <div class="food-cals"><b>{{ item.calories }}</b><small>kcal</small></div>
         <button class="remove-btn" :aria-label="`Remove ${item.name}`" @click="emit('remove', item.id)">×</button>

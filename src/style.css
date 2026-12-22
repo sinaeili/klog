@@ -56,7 +56,7 @@
   .food-cals { @apply min-w-[42px] text-right; }
   .food-cals b { @apply block font-display text-base font-bold; }
   .food-cals small { @apply text-[11px] text-[#7f818a]; }
-  .remove-btn { @apply border-0 bg-transparent p-1.5 text-[2px] text-[#666871] hover:text-[#ff8585]; }
+  .remove-btn { @apply border-0 bg-transparent p-1.5 text-[25px] text-[#666871] hover:text-[#ff8585]; }
   .edit-btn { @apply rounded-md border-0 bg-transparent px-1.5 py-1 text-[13px] font-semibold text-[#ffb86b] hover:bg-white/[.05]; }
   .empty { @apply flex min-h-[190px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#303137] text-[#888a92]; }
   .empty-icon { @apply mb-3 grid size-[39px] place-items-center rounded-[13px] bg-[#222329] text-2xl text-[#ffb86b]; }
