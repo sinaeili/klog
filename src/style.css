@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
@@ -6,154 +6,444 @@
 }
 
 @layer base {
-  :root { color-scheme: dark; }
-  body { @apply m-0 min-h-screen min-w-[320px] bg-[#101114] font-sans text-[#f4f5f7] antialiased;}
-  button, input { @apply font-[inherit]; }
-  button { @apply cursor-pointer text-inherit; }
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply m-0 min-h-screen min-w-[320px] bg-[#101114] font-sans text-[#f4f5f7] antialiased;
+  }
+  button,
+  input {
+    @apply font-[inherit];
+  }
+  button {
+    @apply cursor-pointer text-inherit;
+  }
 }
 
 @layer components {
-  .app-shell { @apply mx-auto min-h-screen max-w-[760px] pb-12; }
-  .icon-btn { @apply size-[38px] rounded-xl border-0 bg-transparent text-[27px] text-[#a9aab0] hover:bg-white/[.05] hover:text-white; }
-  .header-menu { @apply relative; }
-  .header-menu-trigger { @apply grid place-items-center; }
-  .header-menu-trigger svg { @apply size-[21px]; fill: currentColor; }
-  .header-menu-panel { @apply absolute right-0 top-[calc(100%+8px)] z-10 grid min-w-[145px] gap-1 rounded-xl border border-[#303137] bg-[#1a1b20] p-1.5 shadow-[0_12px_30px_#0006]; }
-  .header-menu-panel button { @apply rounded-lg border-0 bg-transparent px-3 py-2.5 text-left text-xs text-[#f4f5f7] hover:bg-white/[.06]; }
-  main { @apply px-7 py-[33px]; }
-  .day-nav { @apply mb-[22px] flex items-center justify-between; }
-  .day-nav > div { @apply flex-1 text-center; }
-  .eyebrow, .metric-label { @apply text-[10px] font-bold tracking-[1.5px] text-[#888b94]; }
-  .day-nav h1, .section-head h2, .sheet h2 { @apply m-0 mt-1 font-display text-[23px] font-bold tracking-[-.6px]; }
-  .summary { @apply rounded-[20px] border border-[#292a30] bg-[#1a1b20] px-[22px] pb-[21px] pt-[23px] shadow-[0_20px_50px_#0002]; }
-  .calorie-row { @apply flex items-center justify-between; }
-  .calorie-value { @apply mt-1.5 font-display text-[30px] font-extrabold tracking-[-1px]; }
-  .calorie-value span { @apply font-sans text-sm font-medium tracking-normal text-[#7f818a]; }
-  .calorie-ring { @apply relative grid size-[55px] place-items-center rounded-full; background: conic-gradient(#ffb86b var(--p), #303136 0); }
-  .calorie-ring::before { content: ''; @apply absolute inset-[5px] rounded-full bg-[#1a1b20]; }
-  .calorie-ring span { @apply relative font-display text-[13px] font-bold; }
-  .calorie-ring small { @apply text-[9px]; }
-  .track { @apply mt-[14px] h-[6px] overflow-hidden rounded-full bg-[#303136]; }
-  .track i { @apply block h-full rounded-full bg-[#ffb86b] transition-[width] duration-300; }
-  .macro-grid { @apply mt-[22px] grid grid-cols-2 gap-5; }
-  .macro-head { @apply flex items-center justify-between text-[9px] font-bold tracking-[1px] text-[#a6a7ad]; }
-  .macro-head b { @apply font-display text-[13px] font-bold tracking-normal text-[#f4f5f7]; }
-  .macro-head small { @apply font-sans text-[10px] font-medium text-[#7f818a]; }
-  .macro .track { @apply mt-[11px] h-1; }
-  .protein i { @apply bg-[#89c9f5]; }
-  .carbs i { @apply bg-[#c4a5ff]; }
-  .food-section { @apply mt-9; }
-  .section-head { @apply mb-4 flex items-end justify-between; }
-  .section-head h2 { @apply text-xl; }
-  .add-btn { @apply rounded-[11px] border border-[#383a40] bg-[#222329] px-[13px] py-[9px] text-xs font-semibold; }
-  .add-btn span { @apply mr-1 text-base text-[#ffb86b]; }
-  .food-list { @apply border-t border-[#25262c]; }
-  .food-item { @apply flex items-center gap-3 border-b border-[#25262c] px-0.5 py-[17px] cursor-pointer; }
-  .food-info { @apply min-w-0 flex-1; }
-  .food-info strong { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-[14px] font-semibold; }
-  .food-info span { @apply mt-[5px] block text-[12px] text-[#858790]; }
-  .food-info i { @apply px-0.5 text-[#55565e] not-italic; }
-  .food-cals { @apply min-w-[42px] text-right; }
-  .food-cals b { @apply block font-display text-base font-bold; }
-  .food-cals small { @apply text-[11px] text-[#7f818a]; }
-  .remove-btn { @apply border-0 bg-transparent p-1.5 text-[25px] text-[#666871] hover:text-[#ff8585]; }
-  .edit-btn { @apply rounded-md border-0 bg-transparent px-1.5 py-1 text-[13px] font-semibold text-[#ffb86b] hover:bg-white/[.05]; }
-  .empty { @apply flex min-h-[190px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#303137] text-[#888a92]; }
-  .empty-icon { @apply mb-3 grid size-[39px] place-items-center rounded-[13px] bg-[#222329] text-2xl text-[#ffb86b]; }
-  .empty strong { @apply text-[13px] text-[#dedfe2]; }
-  .empty span { @apply mt-[5px] text-[11px]; }
-  .empty button { @apply mt-[11px] border-0 bg-transparent text-[11px] font-bold text-[#ffb86b]; }
-  footer { @apply mt-[34px] flex justify-between gap-3 border-t border-[#25262c] pt-4 text-[9px] text-[#656770]; }
-  footer a { @apply whitespace-nowrap text-[#96999f] no-underline; }
-  .overlay { @apply fixed inset-0 z-40 flex items-end justify-center bg-black/60; }
-  .sheet { @apply max-h-[92vh] w-full max-w-[600px] overflow-auto rounded-t-[23px] border border-b-0 border-[#303137] bg-[#1a1b20] px-[22px] pb-[max(22px,env(safe-area-inset-bottom))] pt-[9px] shadow-[0_-20px_80px_#0007]; }
-  .sheet-grabber { @apply mx-auto mb-[18px] h-1 w-9 rounded-full bg-[#494a50]; }
-  .sheet-head { @apply mb-[18px] flex items-center justify-between; }
-  .sheet h2 { @apply text-[21px]; }
-  .close-btn { @apply text-[23px]; }
-  .search-box { @apply flex h-[43px] mb-2 items-center gap-2 rounded-[11px] border border-[#34353c] bg-[#111216] px-3 text-[#8d9098] focus-within:border-[#d99852]; }
-  .search-box span { @apply text-[22px]; }
-  .search-box input { @apply w-full border-0 bg-transparent text-[13px] text-[#f4f5f7] outline-none; }
-  .amount-row { @apply flex items-center justify-between py-[15px] text-[11px] text-[#a2a4ac]; }
-  .amount-row > div { @apply flex items-center gap-[9px]; }
-  .amount-row button { @apply size-[27px] rounded-lg border border-[#393a41] bg-[#25262c]; }
-  .amount-row input { @apply w-10 border-0 bg-transparent text-center font-bold text-white outline-none; }
-  .library-list { @apply max-h-[40vh] overflow-auto border-t border-[#2e2f35]; }
-  .library-food { @apply flex w-full items-center gap-[10px] border-b border-[#2a2b31] px-0.5 py-3; }
-  .library-food-select { @apply flex min-w-0 flex-1 items-center gap-[10px] border-0 bg-transparent p-0 text-left; }
-  .library-food.selected-food { @apply border-[#ffb86b] bg-[#24211e]; }
-  .lib-info { @apply min-w-0 flex-1; }
-  .lib-info b { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-xs; }
-  .lib-info small { @apply mt-1 block text-[9px] text-[#858790]; }
-  .lib-kcal { @apply text-right font-display text-xs font-bold; }
-  .lib-kcal small { @apply block font-sans text-[9px] text-[#858790]; }
-  .lib-add { @apply px-1 text-xl text-[#ffb86b]; }
-  .food-edit-icon { @apply grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-transparent text-[#858790] hover:bg-white/[.06] hover:text-[#ffb86b]; }
-  .food-edit-icon svg { @apply size-4; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .food-edit-title { @apply text-xs text-[#f4f5f7]; }
-  .food-edit-actions { @apply flex gap-2; }
-  .food-edit-actions .save-btn { @apply flex-1; }
-  .food-edit-cancel { @apply rounded-[10px] border border-[#383941] bg-[#222329] px-3 text-xs font-semibold text-[#c3c5cb]; }
-  .no-results { @apply px-1 py-[18px] text-xs text-[#92949c]; }
-  .selected-food-editor { @apply mt-3 rounded-xl border border-[#34353c] bg-[#141519] p-3; }
-  .amount-label { @apply grid gap-2 text-[11px] font-semibold text-[#c7c8cd]; }
-  .amount-control { @apply flex items-center gap-2; }
-  .amount-control button { @apply size-8 rounded-lg border border-[#393a41] bg-[#25262c] text-base; }
-  .amount-control input { @apply min-w-0 flex-1 rounded-lg border border-[#393a41] bg-[#101114] px-3 py-2 text-sm font-bold text-white outline-none focus:border-[#d99852]; }
-  .amount-control span { @apply text-[11px] text-[#858790]; }
-  .amount-preview { @apply py-3 text-[10px] text-[#a6a7ad]; }
-  .selected-food-editor .save-btn { @apply w-full; }
-  .custom-toggle { @apply mt-3 flex w-full items-center justify-between border-0 bg-transparent px-0.5 py-3 text-left text-xs font-semibold text-[#ffb86b]; }
-  .custom-toggle span { @apply text-[19px]; }
-  .custom-form { @apply grid gap-[11px] border-t border-[#303137] pt-[13px] mt-3; }
-  .custom-form label { @apply grid gap-1.5 text-[10px] text-[#a6a7ad]; }
-  .custom-form input { @apply w-full rounded-[9px] border border-[#383941] bg-[#111216] p-[10px] text-xs text-white outline-none focus:border-[#d99852]; }
-  .custom-macros { @apply grid grid-cols-3 gap-2; }
-  .save-btn { @apply mt-0.5 rounded-[10px] border-0 bg-[#ffb86b] p-3 text-xs font-bold text-[#171914]; }
-  .food-actions { @apply flex items-center gap-2; }
-  .copy-btn { @apply rounded-[11px] border border-[#383a40] bg-[#1a1b20] px-3 py-[9px] text-[11px] font-semibold text-[#c3c5cb] hover:border-[#62646d] hover:text-white; }
-  .copy-sheet { @apply flex flex-col; }
-  .copy-day-label { @apply grid gap-2 text-[11px] font-medium text-[#a6a7ad]; }
-  .copy-day-select { @apply rounded-[10px] border border-[#383941] bg-[#111216] px-3 py-[11px] text-xs text-[#f4f5f7] outline-none focus:border-[#d99852]; }
-  .copy-items-head { @apply flex items-center justify-between border-b border-[#303137] py-3 text-[10px] text-[#858790]; }
-  .copy-items-head button { @apply border-0 bg-transparent text-[10px] font-semibold text-[#ffb86b]; }
-  .copy-items { @apply max-h-[42vh] overflow-auto; }
-  .copy-item { @apply flex cursor-pointer items-center gap-3 border-b border-[#2a2b31] py-3; }
-  .copy-item input { @apply size-4 accent-[#ffb86b]; }
-  .copy-item-info { @apply min-w-0 flex-1; }
-  .copy-item-info b { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold; }
-  .copy-item-info small { @apply mt-1 block text-[9px] text-[#858790]; }
-  .copy-item-kcal { @apply text-right text-xs font-bold; }
-  .copy-item-kcal small { @apply block text-[9px] font-normal text-[#858790]; }
-  .copy-submit { @apply mt-4 w-full disabled:cursor-not-allowed disabled:opacity-40; }
-  .copy-empty { @apply rounded-xl border border-dashed border-[#34353c] px-4 py-8 text-center text-xs text-[#92949c]; }
-  .edit-form { @apply grid gap-3; }
-  .edit-form label { @apply grid gap-1.5 text-[10px] font-medium text-[#a6a7ad]; }
-  .edit-form input { @apply w-full rounded-[9px] border border-[#383941] bg-[#111216] p-[10px] text-xs text-white outline-none focus:border-[#d99852]; }
-  .edit-sheet .save-btn { @apply mt-1 w-full; }
+  .app-shell {
+    @apply mx-auto min-h-screen max-w-[760px] pb-12;
+  }
+  .icon-btn {
+    @apply size-[38px] rounded-xl border-0 bg-transparent text-[27px] text-[#a9aab0] hover:bg-white/[.05] hover:text-white;
+  }
+  .header-menu {
+    @apply relative;
+  }
+  .header-menu-trigger {
+    @apply grid place-items-center;
+  }
+  .header-menu-trigger svg {
+    @apply size-[21px];
+    fill: currentColor;
+  }
+  .header-menu-panel {
+    @apply absolute right-0 top-[calc(100%+8px)] z-10 grid min-w-[145px] gap-1 rounded-xl border border-[#303137] bg-[#1a1b20] p-1.5 shadow-[0_12px_30px_#0006];
+  }
+  .header-menu-panel button {
+    @apply rounded-lg border-0 bg-transparent px-3 py-2.5 text-left text-xs text-[#f4f5f7] hover:bg-white/[.06];
+  }
+  main {
+    @apply px-7 py-[33px];
+  }
+  .day-nav {
+    @apply mb-[22px] flex items-center justify-between;
+  }
+  .day-nav > div {
+    @apply flex-1 text-center;
+  }
+  .eyebrow,
+  .metric-label {
+    @apply text-[10px] font-bold tracking-[1.5px] text-[#888b94];
+  }
+  .day-nav h1,
+  .section-head h2,
+  .sheet h2 {
+    @apply m-0 mt-1 font-display text-[23px] font-bold tracking-[-.6px];
+  }
+  .summary {
+    @apply rounded-[20px] border border-[#292a30] bg-[#1a1b20] px-[22px] pb-[21px] pt-[23px] shadow-[0_20px_50px_#0002];
+  }
+  .calorie-row {
+    @apply flex items-center justify-between;
+  }
+  .calorie-value {
+    @apply mt-1.5 font-display text-[30px] font-extrabold tracking-[-1px];
+  }
+  .calorie-value span {
+    @apply font-sans text-sm font-medium tracking-normal text-[#7f818a];
+  }
+  .calorie-ring {
+    @apply relative grid size-[55px] place-items-center rounded-full;
+    background: conic-gradient(#ffb86b var(--p), #303136 0);
+  }
+  .calorie-ring::before {
+    content: '';
+    @apply absolute inset-[5px] rounded-full bg-[#1a1b20];
+  }
+  .calorie-ring span {
+    @apply relative font-display text-[13px] font-bold;
+  }
+  .calorie-ring small {
+    @apply text-[9px];
+  }
+  .track {
+    @apply mt-[14px] h-[6px] overflow-hidden rounded-full bg-[#303136];
+  }
+  .track i {
+    @apply block h-full rounded-full bg-[#ffb86b] transition-[width] duration-300;
+  }
+  .macro-grid {
+    @apply mt-[22px] grid grid-cols-2 gap-5;
+  }
+  .macro-head {
+    @apply flex items-center justify-between text-[9px] font-bold tracking-[1px] text-[#a6a7ad];
+  }
+  .macro-head b {
+    @apply font-display text-[13px] font-bold tracking-normal text-[#f4f5f7];
+  }
+  .macro-head small {
+    @apply font-sans text-[10px] font-medium text-[#7f818a];
+  }
+  .macro .track {
+    @apply mt-[11px] h-1;
+  }
+  .protein i {
+    @apply bg-[#89c9f5];
+  }
+  .carbs i {
+    @apply bg-[#c4a5ff];
+  }
+  .food-section {
+    @apply mt-9;
+  }
+  .section-head {
+    @apply mb-4 flex items-end justify-between;
+  }
+  .section-head h2 {
+    @apply text-xl;
+  }
+  .add-btn {
+    @apply rounded-[11px] border border-[#383a40] bg-[#222329] px-[13px] py-[9px] text-xs font-semibold;
+  }
+  .add-btn span {
+    @apply mr-1 text-base text-[#ffb86b];
+  }
+  .food-list {
+    @apply border-t border-[#25262c];
+  }
+  .food-item {
+    @apply flex items-center gap-3 border-b border-[#25262c] px-0.5 py-[17px] cursor-pointer;
+  }
+  .food-info {
+    @apply min-w-0 flex-1;
+  }
+  .food-info strong {
+    @apply block overflow-hidden text-ellipsis whitespace-nowrap text-[14px] font-semibold;
+  }
+  .food-info span {
+    @apply mt-[5px] block text-[12px] text-[#858790];
+  }
+  .food-info i {
+    @apply px-0.5 text-[#55565e] not-italic;
+  }
+  .food-cals {
+    @apply min-w-[42px] text-right;
+  }
+  .food-cals b {
+    @apply block font-display text-base font-bold;
+  }
+  .food-cals small {
+    @apply text-[11px] text-[#7f818a];
+  }
+  .remove-btn {
+    @apply border-0 bg-transparent p-1.5 text-[25px] text-[#666871] hover:text-[#ff8585];
+  }
+  .edit-btn {
+    @apply rounded-md border-0 bg-transparent px-1.5 py-1 text-[13px] font-semibold text-[#ffb86b] hover:bg-white/[.05];
+  }
+  .empty {
+    @apply flex min-h-[190px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#303137] text-[#888a92];
+  }
+  .empty-icon {
+    @apply mb-3 grid size-[39px] place-items-center rounded-[13px] bg-[#222329] text-2xl text-[#ffb86b];
+  }
+  .empty strong {
+    @apply text-[13px] text-[#dedfe2];
+  }
+  .empty span {
+    @apply mt-[5px] text-[11px];
+  }
+  .empty button {
+    @apply mt-[11px] border-0 bg-transparent text-[11px] font-bold text-[#ffb86b];
+  }
+  footer {
+    @apply mt-[34px] flex justify-between gap-3 border-t border-[#25262c] pt-4 text-[9px] text-[#656770];
+  }
+  footer a {
+    @apply whitespace-nowrap text-[#96999f] no-underline;
+  }
+  .overlay {
+    @apply fixed inset-0 z-40 flex items-end justify-center bg-black/60;
+  }
+  .sheet {
+    @apply max-h-[92vh] w-full max-w-[600px] overflow-auto rounded-t-[23px] border border-b-0 border-[#303137] bg-[#1a1b20] px-[22px] pb-[max(22px,env(safe-area-inset-bottom))] pt-[9px] shadow-[0_-20px_80px_#0007];
+  }
+  .sheet-grabber {
+    @apply mx-auto mb-[18px] h-1 w-9 rounded-full bg-[#494a50];
+  }
+  .sheet-head {
+    @apply mb-[18px] flex items-center justify-between;
+  }
+  .sheet h2 {
+    @apply text-[21px];
+  }
+  .close-btn {
+    @apply text-[23px];
+  }
+  .search-box {
+    @apply flex h-[43px] mb-2 items-center gap-2 rounded-[11px] border border-[#34353c] bg-[#111216] px-3 text-[#8d9098] focus-within:border-[#d99852];
+  }
+  .search-box span {
+    @apply text-[22px];
+  }
+  .search-box input {
+    @apply w-full border-0 bg-transparent text-[13px] text-[#f4f5f7] outline-none;
+  }
+  .amount-row {
+    @apply flex items-center justify-between py-[15px] text-[11px] text-[#a2a4ac];
+  }
+  .amount-row > div {
+    @apply flex items-center gap-[9px];
+  }
+  .amount-row button {
+    @apply size-[27px] rounded-lg border border-[#393a41] bg-[#25262c];
+  }
+  .amount-row input {
+    @apply w-10 border-0 bg-transparent text-center font-bold text-white outline-none;
+  }
+  .library-list {
+    @apply max-h-[40vh] overflow-auto border-t border-[#2e2f35];
+  }
+  .library-food {
+    @apply flex w-full items-center gap-[10px] border-b border-[#2a2b31] px-0.5 py-3;
+  }
+  .library-food-select {
+    @apply flex min-w-0 flex-1 items-center gap-[10px] border-0 bg-transparent p-0 text-left;
+  }
+  .library-food.selected-food {
+    @apply border-[#ffb86b] bg-[#24211e];
+  }
+  .lib-info {
+    @apply min-w-0 flex-1;
+  }
+  .lib-info b {
+    @apply block overflow-hidden text-ellipsis whitespace-nowrap text-xs;
+  }
+  .lib-info small {
+    @apply mt-1 block text-[9px] text-[#858790];
+  }
+  .lib-kcal {
+    @apply text-right font-display text-xs font-bold;
+  }
+  .lib-kcal small {
+    @apply block font-sans text-[9px] text-[#858790];
+  }
+  .lib-add {
+    @apply px-1 text-xl text-[#ffb86b];
+  }
+  .food-edit-icon {
+    @apply grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-transparent text-[#858790] hover:bg-white/[.06] hover:text-[#ffb86b];
+  }
+  .food-edit-icon svg {
+    @apply size-4;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .food-edit-title {
+    @apply text-xs text-[#f4f5f7];
+  }
+  .food-edit-actions {
+    @apply flex gap-2;
+  }
+  .food-edit-actions .save-btn {
+    @apply flex-1;
+  }
+  .food-edit-cancel {
+    @apply rounded-[10px] border border-[#383941] bg-[#222329] px-3 text-xs font-semibold text-[#c3c5cb];
+  }
+  .no-results {
+    @apply px-1 py-[18px] text-xs text-[#92949c];
+  }
+  .selected-food-editor {
+    @apply mt-3 rounded-xl border border-[#34353c] bg-[#141519] p-3;
+  }
+  .amount-label {
+    @apply grid gap-2 text-[11px] font-semibold text-[#c7c8cd];
+  }
+  .amount-control {
+    @apply flex items-center gap-2;
+  }
+  .amount-control button {
+    @apply size-8 rounded-lg border border-[#393a41] bg-[#25262c] text-base;
+  }
+  .amount-control input {
+    @apply min-w-0 flex-1 rounded-lg border border-[#393a41] bg-[#101114] px-3 py-2 text-sm font-bold text-white outline-none focus:border-[#d99852];
+  }
+  .amount-control span {
+    @apply text-[11px] text-[#858790];
+  }
+  .amount-preview {
+    @apply py-3 text-[10px] text-[#a6a7ad];
+  }
+  .selected-food-editor .save-btn {
+    @apply w-full;
+  }
+  .custom-toggle {
+    @apply mt-3 flex w-full items-center justify-between border-0 bg-transparent px-0.5 py-3 text-left text-xs font-semibold text-[#ffb86b];
+  }
+  .custom-toggle span {
+    @apply text-[19px];
+  }
+  .custom-form {
+    @apply grid gap-[11px] border-t border-[#303137] pt-[13px] mt-3;
+  }
+  .custom-form label {
+    @apply grid gap-1.5 text-[10px] text-[#a6a7ad];
+  }
+  .custom-form input {
+    @apply w-full rounded-[9px] border border-[#383941] bg-[#111216] p-[10px] text-xs text-white outline-none focus:border-[#d99852];
+  }
+  .custom-macros {
+    @apply grid grid-cols-3 gap-2;
+  }
+  .save-btn {
+    @apply mt-0.5 rounded-[10px] border-0 bg-[#ffb86b] p-3 text-xs font-bold text-[#171914];
+  }
+  .food-actions {
+    @apply flex items-center gap-2;
+  }
+  .copy-btn {
+    @apply rounded-[11px] border border-[#383a40] bg-[#1a1b20] px-3 py-[9px] text-[11px] font-semibold text-[#c3c5cb] hover:border-[#62646d] hover:text-white;
+  }
+  .copy-sheet {
+    @apply flex flex-col;
+  }
+  .copy-day-label {
+    @apply grid gap-2 text-[11px] font-medium text-[#a6a7ad];
+  }
+  .copy-day-select {
+    @apply rounded-[10px] border border-[#383941] bg-[#111216] px-3 py-[11px] text-xs text-[#f4f5f7] outline-none focus:border-[#d99852];
+  }
+  .copy-items-head {
+    @apply flex items-center justify-between border-b border-[#303137] py-3 text-[10px] text-[#858790];
+  }
+  .copy-items-head button {
+    @apply border-0 bg-transparent text-[10px] font-semibold text-[#ffb86b];
+  }
+  .copy-items {
+    @apply max-h-[42vh] overflow-auto;
+  }
+  .copy-item {
+    @apply flex cursor-pointer items-center gap-3 border-b border-[#2a2b31] py-3;
+  }
+  .copy-item input {
+    @apply size-4 accent-[#ffb86b];
+  }
+  .copy-item-info {
+    @apply min-w-0 flex-1;
+  }
+  .copy-item-info b {
+    @apply block overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold;
+  }
+  .copy-item-info small {
+    @apply mt-1 block text-[9px] text-[#858790];
+  }
+  .copy-item-kcal {
+    @apply text-right text-xs font-bold;
+  }
+  .copy-item-kcal small {
+    @apply block text-[9px] font-normal text-[#858790];
+  }
+  .copy-submit {
+    @apply mt-4 w-full disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .copy-empty {
+    @apply rounded-xl border border-dashed border-[#34353c] px-4 py-8 text-center text-xs text-[#92949c];
+  }
+  .edit-form {
+    @apply grid gap-3;
+  }
+  .edit-form label {
+    @apply grid gap-1.5 text-[10px] font-medium text-[#a6a7ad];
+  }
+  .edit-form input {
+    @apply w-full rounded-[9px] border border-[#383941] bg-[#111216] p-[10px] text-xs text-white outline-none focus:border-[#d99852];
+  }
+  .edit-sheet .save-btn {
+    @apply mt-1 w-full;
+  }
 }
 
 @media (min-width: 650px) {
-  .overlay { @apply items-center p-[25px]; }
-  .sheet { @apply max-h-[90vh] rounded-[23px] border-b; }
-  .sheet-grabber { @apply hidden; }
-  .app-shell { @apply pt-3; }
+  .overlay {
+    @apply items-center p-[25px];
+  }
+  .sheet {
+    @apply max-h-[90vh] rounded-[23px] border-b;
+  }
+  .sheet-grabber {
+    @apply hidden;
+  }
+  .app-shell {
+    @apply pt-3;
+  }
 }
 
 @media (max-width: 649px) {
-  input:not([type="checkbox"]), select, textarea { font-size: 16px; }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 430px) {
-  main { @apply px-[18px] py-7; }
-  .summary { @apply px-[17px] py-5; }
-  .macro-grid { @apply gap-3; }
-  .macro-head { @apply tracking-[.7px]; }
-  .macro-head b { @apply text-xs; }
-  footer { @apply flex-col; }
-  .food-actions { @apply gap-1.5; }
-  .copy-btn { @apply px-2 text-[10px]; }
-  .add-btn { @apply px-2.5; }
-  .food-item { @apply gap-2; }
-  .edit-btn { @apply px-1 text-[9px]; }
+  main {
+    @apply px-[18px] py-7;
+  }
+  .summary {
+    @apply px-[17px] py-5;
+  }
+  .macro-grid {
+    @apply gap-3;
+  }
+  .macro-head {
+    @apply tracking-[.7px];
+  }
+  .macro-head b {
+    @apply text-xs;
+  }
+  footer {
+    @apply flex-col;
+  }
+  .food-actions {
+    @apply gap-1.5;
+  }
+  .copy-btn {
+    @apply px-2 text-[10px];
+  }
+  .add-btn {
+    @apply px-2.5;
+  }
+  .food-item {
+    @apply gap-2;
+  }
+  .edit-btn {
+    @apply px-1 text-[9px];
+  }
 }

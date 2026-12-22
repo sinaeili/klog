@@ -38,21 +38,40 @@ export function useFoodDiary() {
 
   const entries = computed(() => entriesByDay.value[date.value] || [])
 
-  const totals = computed(() => entries.value.reduce<MacroTotals>((sum, item) => ({
-    calories: sum.calories + item.calories,
-    protein: sum.protein + item.protein,
-    carbs: sum.carbs + item.carbs,
-  }), { calories: 0, protein: 0, carbs: 0 }))
+  const totals = computed(() =>
+    entries.value.reduce<MacroTotals>(
+      (sum, item) => ({
+        calories: sum.calories + item.calories,
+        protein: sum.protein + item.protein,
+        carbs: sum.carbs + item.carbs,
+      }),
+      { calories: 0, protein: 0, carbs: 0 },
+    ),
+  )
 
-  const formattedDate = computed(() => date.value === makeDayKey(new Date())
-    ? 'Today'
-    : new Date(`${date.value}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))
+  const formattedDate = computed(() =>
+    date.value === makeDayKey(new Date())
+      ? 'Today'
+      : new Date(`${date.value}T12:00:00`).toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+        }),
+  )
 
   if (!localStorage.getItem(FOOD_STORAGE_KEY)) {
     localStorage.setItem(FOOD_STORAGE_KEY, JSON.stringify(foods.value))
   }
-  watch(foods, value => localStorage.setItem(FOOD_STORAGE_KEY, JSON.stringify(value)), { deep: true })
-  watch(entriesByDay, value => localStorage.setItem(DAYS_STORAGE_KEY, JSON.stringify(value)), { deep: true })
+  watch(
+    foods,
+    (value) => localStorage.setItem(FOOD_STORAGE_KEY, JSON.stringify(value)),
+    { deep: true },
+  )
+  watch(
+    entriesByDay,
+    (value) => localStorage.setItem(DAYS_STORAGE_KEY, JSON.stringify(value)),
+    { deep: true },
+  )
 
   const shiftDay = (delta: number) => {
     const next = new Date(`${date.value}T12:00:00`)
@@ -65,12 +84,18 @@ export function useFoodDiary() {
     const isGramFood = food.serving === '100 g'
     const multiplier = isGramFood ? quantity / 100 : quantity
     const entry: FoodEntry = {
-      id: crypto.randomUUID(), foodId: food.id, name: food.name,
+      id: crypto.randomUUID(),
+      foodId: food.id,
+      name: food.name,
       serving: isGramFood ? 'g' : food.serving,
       amount: quantity,
-      quantityLabel: isGramFood ? `${quantity} g` : `${quantity} × ${food.serving}`,
+      quantityLabel: isGramFood
+        ? `${quantity} g`
+        : `${quantity} × ${food.serving}`,
       calories: Math.round(food.calories * multiplier),
-      protein: roundOne(food.protein * multiplier), carbs: roundOne(food.carbs * multiplier), time: Date.now(),
+      protein: roundOne(food.protein * multiplier),
+      carbs: roundOne(food.carbs * multiplier),
+      time: Date.now(),
     }
     entriesByDay.value[date.value] = [...entries.value, entry]
   }
@@ -82,33 +107,72 @@ export function useFoodDiary() {
   }
 
   const updateFood = (food: Food) => {
-    foods.value = foods.value.map(existing => existing.id === food.id ? food : existing)
+    foods.value = foods.value.map((existing) =>
+      existing.id === food.id ? food : existing,
+    )
   }
 
   const removeEntry = (id: string) => {
-    entriesByDay.value[date.value] = entries.value.filter(entry => entry.id !== id)
+    entriesByDay.value[date.value] = entries.value.filter(
+      (entry) => entry.id !== id,
+    )
   }
 
-  const updateEntry = (id: string, changes: Pick<FoodEntry, 'name' | 'quantityLabel' | 'calories' | 'protein' | 'carbs'>) => {
-    entriesByDay.value[date.value] = entries.value.map(entry => entry.id === id
-      ? { ...entry, ...changes, name: changes.name.trim() || entry.name }
-      : entry)
+  const updateEntry = (
+    id: string,
+    changes: Pick<
+      FoodEntry,
+      'name' | 'amount' | 'quantityLabel' | 'calories' | 'protein' | 'carbs'
+    >,
+  ) => {
+    entriesByDay.value[date.value] = entries.value.map((entry) =>
+      entry.id === id
+        ? { ...entry, ...changes, name: changes.name.trim() || entry.name }
+        : entry,
+    )
   }
 
-  const previousDays = computed(() => Object.entries(entriesByDay.value)
-    .filter(([day, dayEntries]) => day < date.value && dayEntries.length > 0)
-    .sort(([dayA], [dayB]) => dayB.localeCompare(dayA))
-    .map(([day, dayEntries]) => ({
-      date: day,
-      label: new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }),
-      entries: dayEntries,
-    })))
+  const previousDays = computed(() =>
+    Object.entries(entriesByDay.value)
+      .filter(([day, dayEntries]) => day < date.value && dayEntries.length > 0)
+      .sort(([dayA], [dayB]) => dayB.localeCompare(dayA))
+      .map(([day, dayEntries]) => ({
+        date: day,
+        label: new Date(`${day}T12:00:00`).toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+        }),
+        entries: dayEntries,
+      })),
+  )
 
   const copyEntriesFrom = (sourceDate: string, entryIds: string[]) => {
-    const selected = (entriesByDay.value[sourceDate] || []).filter(entry => entryIds.includes(entry.id))
-    const copies = selected.map((entry, index) => ({ ...entry, id: crypto.randomUUID(), time: Date.now() + index }))
+    const selected = (entriesByDay.value[sourceDate] || []).filter((entry) =>
+      entryIds.includes(entry.id),
+    )
+    const copies = selected.map((entry, index) => ({
+      ...entry,
+      id: crypto.randomUUID(),
+      time: Date.now() + index,
+    }))
     entriesByDay.value[date.value] = [...entries.value, ...copies]
   }
 
-  return { date, formattedDate, foods, entries, previousDays, totals, goals, shiftDay, addFood, addCustomFood, updateFood, removeEntry, updateEntry, copyEntriesFrom }
+  return {
+    date,
+    formattedDate,
+    foods,
+    entries,
+    previousDays,
+    totals,
+    goals,
+    shiftDay,
+    addFood,
+    addCustomFood,
+    updateFood,
+    removeEntry,
+    updateEntry,
+    copyEntriesFrom,
+  }
 }
