@@ -9,7 +9,7 @@ import MacroSummary from '../components/MacroSummary.vue'
 import { useFoodDiary } from '../composables/useFoodDiary'
 import type { Food, FoodEntry } from '../types/food'
 
-const { formattedDate, foods, entries, previousDays, totals, goals, shiftDay, addFood: logFood, addCustomFood: logCustomFood, removeEntry, updateEntry, copyEntriesFrom } = useFoodDiary()
+const { formattedDate, foods, entries, previousDays, totals, goals, shiftDay, addFood: logFood, addCustomFood: logCustomFood, updateFood, removeEntry, updateEntry, copyEntriesFrom } = useFoodDiary()
 const showFoodPicker = ref(false)
 const showCopyModal = ref(false)
 const editingEntry = ref<FoodEntry | null>(null)
@@ -54,7 +54,7 @@ const saveFoodEdit = (id: string, changes: Pick<FoodEntry, 'name' | 'quantityLab
         <FoodDiaryList :entries="entries" @remove="removeEntry" @edit="editFood" @add="showFoodPicker = true" />
       </section>
     </main>
-    <FoodPickerModal v-if="showFoodPicker" :foods="foods" @close="showFoodPicker = false" @add="addFood" @add-custom="addCustomFood" />
+    <FoodPickerModal v-if="showFoodPicker" :foods="foods" @close="showFoodPicker = false" @add="addFood" @add-custom="addCustomFood" @update-food="updateFood" />
     <CopyFoodModal v-if="showCopyModal" :days="previousDays" :target-label="formattedDate" @close="showCopyModal = false" @copy="copyFoodEntries" />
     <EditFoodModal v-if="editingEntry" :entry="editingEntry" @close="editingEntry = null" @save="saveFoodEdit" />
   </div>

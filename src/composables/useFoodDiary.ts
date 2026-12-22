@@ -81,6 +81,10 @@ export function useFoodDiary() {
     addFood(customFood, amount)
   }
 
+  const updateFood = (food: Food) => {
+    foods.value = foods.value.map(existing => existing.id === food.id ? food : existing)
+  }
+
   const removeEntry = (id: string) => {
     entriesByDay.value[date.value] = entries.value.filter(entry => entry.id !== id)
   }
@@ -106,5 +110,5 @@ export function useFoodDiary() {
     entriesByDay.value[date.value] = [...entries.value, ...copies]
   }
 
-  return { date, formattedDate, foods, entries, previousDays, totals, goals, shiftDay, addFood, addCustomFood, removeEntry, updateEntry, copyEntriesFrom }
+  return { date, formattedDate, foods, entries, previousDays, totals, goals, shiftDay, addFood, addCustomFood, updateFood, removeEntry, updateEntry, copyEntriesFrom }
 }

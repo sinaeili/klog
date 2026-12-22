@@ -14,12 +14,12 @@
 
 @layer components {
   .app-shell { @apply mx-auto min-h-screen max-w-[760px] pb-12; }
-  .topbar { @apply flex h-[76px] items-center justify-between border-b border-white/[.05] px-7; }
-  .brand { @apply flex items-center gap-[11px]; }
-  .brand-mark { @apply grid size-[35px] rotate-[-30deg] place-items-center rounded-xl bg-[#ffb86b] text-2xl font-bold text-[#171914]; }
-  .brand-name { @apply block font-display text-[19px] font-extrabold leading-5 tracking-[-.7px]; }
-  .brand-sub { @apply text-[8px] font-bold tracking-[1.5px] text-[#85878f]; }
   .icon-btn { @apply size-[38px] rounded-xl border-0 bg-transparent text-[27px] text-[#a9aab0] hover:bg-white/[.05] hover:text-white; }
+  .header-menu { @apply relative; }
+  .header-menu-trigger { @apply grid place-items-center; }
+  .header-menu-trigger svg { @apply size-[21px]; fill: currentColor; }
+  .header-menu-panel { @apply absolute right-0 top-[calc(100%+8px)] z-10 grid min-w-[145px] gap-1 rounded-xl border border-[#303137] bg-[#1a1b20] p-1.5 shadow-[0_12px_30px_#0006]; }
+  .header-menu-panel button { @apply rounded-lg border-0 bg-transparent px-3 py-2.5 text-left text-xs text-[#f4f5f7] hover:bg-white/[.06]; }
   main { @apply px-7 py-[33px]; }
   .day-nav { @apply mb-[22px] flex items-center justify-between; }
   .day-nav > div { @apply flex-1 text-center; }
@@ -48,16 +48,16 @@
   .add-btn { @apply rounded-[11px] border border-[#383a40] bg-[#222329] px-[13px] py-[9px] text-xs font-semibold; }
   .add-btn span { @apply mr-1 text-base text-[#ffb86b]; }
   .food-list { @apply border-t border-[#25262c]; }
-  .food-item { @apply flex items-center gap-3 border-b border-[#25262c] px-0.5 py-[17px]; }
+  .food-item { @apply flex items-center gap-3 border-b border-[#25262c] px-0.5 py-[17px] cursor-pointer; }
   .food-info { @apply min-w-0 flex-1; }
-  .food-info strong { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-semibold; }
-  .food-info span { @apply mt-[5px] block text-[10px] text-[#858790]; }
+  .food-info strong { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-[14px] font-semibold; }
+  .food-info span { @apply mt-[5px] block text-[12px] text-[#858790]; }
   .food-info i { @apply px-0.5 text-[#55565e] not-italic; }
   .food-cals { @apply min-w-[42px] text-right; }
-  .food-cals b { @apply block font-display text-sm font-bold; }
-  .food-cals small { @apply text-[9px] text-[#7f818a]; }
-  .remove-btn { @apply border-0 bg-transparent p-1.5 text-lg text-[#666871] hover:text-[#ff8585]; }
-  .edit-btn { @apply rounded-md border-0 bg-transparent px-1.5 py-1 text-[10px] font-semibold text-[#ffb86b] hover:bg-white/[.05]; }
+  .food-cals b { @apply block font-display text-base font-bold; }
+  .food-cals small { @apply text-[11px] text-[#7f818a]; }
+  .remove-btn { @apply border-0 bg-transparent p-1.5 text-[2px] text-[#666871] hover:text-[#ff8585]; }
+  .edit-btn { @apply rounded-md border-0 bg-transparent px-1.5 py-1 text-[13px] font-semibold text-[#ffb86b] hover:bg-white/[.05]; }
   .empty { @apply flex min-h-[190px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#303137] text-[#888a92]; }
   .empty-icon { @apply mb-3 grid size-[39px] place-items-center rounded-[13px] bg-[#222329] text-2xl text-[#ffb86b]; }
   .empty strong { @apply text-[13px] text-[#dedfe2]; }
@@ -79,7 +79,8 @@
   .amount-row button { @apply size-[27px] rounded-lg border border-[#393a41] bg-[#25262c]; }
   .amount-row input { @apply w-10 border-0 bg-transparent text-center font-bold text-white outline-none; }
   .library-list { @apply max-h-[40vh] overflow-auto border-t border-[#2e2f35]; }
-  .library-food { @apply flex w-full items-center gap-[10px] border-0 border-b border-[#2a2b31] bg-transparent px-0.5 py-3 text-left; }
+  .library-food { @apply flex w-full items-center gap-[10px] border-b border-[#2a2b31] px-0.5 py-3; }
+  .library-food-select { @apply flex min-w-0 flex-1 items-center gap-[10px] border-0 bg-transparent p-0 text-left; }
   .library-food.selected-food { @apply border-[#ffb86b] bg-[#24211e]; }
   .lib-info { @apply min-w-0 flex-1; }
   .lib-info b { @apply block overflow-hidden text-ellipsis whitespace-nowrap text-xs; }
@@ -87,6 +88,12 @@
   .lib-kcal { @apply text-right font-display text-xs font-bold; }
   .lib-kcal small { @apply block font-sans text-[9px] text-[#858790]; }
   .lib-add { @apply px-1 text-xl text-[#ffb86b]; }
+  .food-edit-icon { @apply grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-transparent text-[#858790] hover:bg-white/[.06] hover:text-[#ffb86b]; }
+  .food-edit-icon svg { @apply size-4; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .food-edit-title { @apply text-xs text-[#f4f5f7]; }
+  .food-edit-actions { @apply flex gap-2; }
+  .food-edit-actions .save-btn { @apply flex-1; }
+  .food-edit-cancel { @apply rounded-[10px] border border-[#383941] bg-[#222329] px-3 text-xs font-semibold text-[#c3c5cb]; }
   .no-results { @apply px-1 py-[18px] text-xs text-[#92949c]; }
   .selected-food-editor { @apply mt-3 rounded-xl border border-[#34353c] bg-[#141519] p-3; }
   .amount-label { @apply grid gap-2 text-[11px] font-semibold text-[#c7c8cd]; }
@@ -98,7 +105,7 @@
   .selected-food-editor .save-btn { @apply w-full; }
   .custom-toggle { @apply mt-3 flex w-full items-center justify-between border-0 bg-transparent px-0.5 py-3 text-left text-xs font-semibold text-[#ffb86b]; }
   .custom-toggle span { @apply text-[19px]; }
-  .custom-form { @apply grid gap-[11px] border-t border-[#303137] pt-[13px]; }
+  .custom-form { @apply grid gap-[11px] border-t border-[#303137] pt-[13px] mt-3; }
   .custom-form label { @apply grid gap-1.5 text-[10px] text-[#a6a7ad]; }
   .custom-form input { @apply w-full rounded-[9px] border border-[#383941] bg-[#111216] p-[10px] text-xs text-white outline-none focus:border-[#d99852]; }
   .custom-macros { @apply grid grid-cols-3 gap-2; }
@@ -139,7 +146,6 @@
 
 @media (max-width: 430px) {
   main { @apply px-[18px] py-7; }
-  .topbar { @apply px-[18px]; }
   .summary { @apply px-[17px] py-5; }
   .macro-grid { @apply gap-3; }
   .macro-head { @apply tracking-[.7px]; }
