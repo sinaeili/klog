@@ -1,7 +1,31 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { MacroTotals } from '../types/food'
 
-defineProps<{ totals: MacroTotals; goals: MacroTotals }>()
+const props = defineProps<{
+  totals: MacroTotals
+  goals: MacroTotals
+  manual: Pick<MacroTotals, 'calories' | 'protein'>
+}>()
+
+const emit = defineEmits<{
+  'update:manual': [value: Pick<MacroTotals, 'calories' | 'protein'>]
+}>()
+
+const manualCalories = ref<number | null>(null)
+const manualProtein = ref<number | null>(null)
+
+const addManual = (key: 'calories' | 'protein') => {
+  const amount = key === 'calories' ? manualCalories.value : manualProtein.value
+  if (amount === null || amount <= 0) return
+  emit('update:manual', {
+    ...props.manual,
+    [key]: props.manual[key] + amount,
+  })
+  if (key === 'calories') manualCalories.value = null
+  else manualProtein.value = null
+}
+
 const progress = function (value: number, goal: number) {
   return Math.min((value / goal) * 100, 100)
 }
@@ -59,6 +83,24 @@ const progress = function (value: number, goal: number) {
           <i :style="{ width: `${progress(totals.carbs, goals.carbs)}%` }"></i>
         </div>
       </div>
+    </div>
+    <div class="manual-inputs">
+      <label
+        >Extra calories<input
+          v-model.number="manualCalories"
+          type="tel"
+          min="0"
+          step="1"
+          @keydown.enter="addManual('calories')"
+      /></label>
+      <label
+        >Extra protein (g)<input
+          v-model.number="manualProtein"
+          type="tel"
+          min="0"
+          step="0.1"
+          @keydown.enter="addManual('protein')"
+      /></label>
     </div>
   </section>
 </template>

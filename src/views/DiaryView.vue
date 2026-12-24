@@ -15,6 +15,8 @@ const {
   entries,
   previousDays,
   totals,
+  manual,
+  updateManual,
   goals,
   shiftDay,
   addFood: logFood,
@@ -79,7 +81,12 @@ const saveFoodEdit = (
           ›
         </button>
       </div>
-      <MacroSummary :totals="totals" :goals="goals" />
+      <MacroSummary
+        :totals="totals"
+        :goals="goals"
+        :manual="manual"
+        @update:manual="updateManual"
+      />
       <section class="food-section">
         <div class="section-head">
           <div>

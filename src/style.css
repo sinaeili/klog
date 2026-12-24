@@ -97,6 +97,15 @@
   .macro-grid {
     @apply mt-[22px] grid grid-cols-2 gap-5;
   }
+  .manual-inputs {
+    @apply mt-5 grid grid-cols-2 gap-4 border-t border-[#303136] pt-4;
+  }
+  .manual-inputs label {
+    @apply grid gap-1.5 text-[10px] font-bold tracking-[.5px] text-[#888b94];
+  }
+  .manual-inputs input {
+    @apply w-full rounded-lg border border-[#383a40] bg-[#222329] px-2.5 py-2 text-sm text-[#f4f5f7] outline-none focus:border-[#ffb86b];
+  }
   .macro-head {
     @apply flex items-center justify-between text-[9px] font-bold tracking-[1px] text-[#a6a7ad];
   }

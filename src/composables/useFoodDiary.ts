@@ -4,6 +4,7 @@ import type { Food, FoodEntry, MacroTotals } from '../types/food'
 
 const FOOD_STORAGE_KEY = 'macro-foods'
 const DAYS_STORAGE_KEY = 'macro-days'
+const MANUAL_STORAGE_KEY = 'macro-manual-totals'
 const goals: MacroTotals = { calories: 2000, protein: 150, carbs: 250 }
 
 const readFoods = (): Food[] => {
@@ -35,6 +36,12 @@ export function useFoodDiary() {
   const date = ref(makeDayKey(new Date()))
   const foods = ref<Food[]>(readFoods())
   const entriesByDay = ref<Record<string, FoodEntry[]>>(readDays())
+  const manualByDay = ref<
+    Record<string, { calories: number; protein: number }>
+  >(JSON.parse(localStorage.getItem(MANUAL_STORAGE_KEY) || '{}'))
+  const manual = computed(
+    () => manualByDay.value[date.value] || { calories: 0, protein: 0 },
+  )
 
   const entries = computed(() => entriesByDay.value[date.value] || [])
 
@@ -45,7 +52,11 @@ export function useFoodDiary() {
         protein: sum.protein + item.protein,
         carbs: sum.carbs + item.carbs,
       }),
-      { calories: 0, protein: 0, carbs: 0 },
+      {
+        calories: manual.value.calories,
+        protein: manual.value.protein,
+        carbs: 0,
+      },
     ),
   )
 
@@ -72,6 +83,15 @@ export function useFoodDiary() {
     (value) => localStorage.setItem(DAYS_STORAGE_KEY, JSON.stringify(value)),
     { deep: true },
   )
+  watch(
+    manualByDay,
+    (value) => localStorage.setItem(MANUAL_STORAGE_KEY, JSON.stringify(value)),
+    { deep: true },
+  )
+
+  const updateManual = (value: { calories: number; protein: number }) => {
+    manualByDay.value[date.value] = value
+  }
 
   const shiftDay = (delta: number) => {
     const next = new Date(`${date.value}T12:00:00`)
@@ -166,6 +186,8 @@ export function useFoodDiary() {
     entries,
     previousDays,
     totals,
+    manual,
+    updateManual,
     goals,
     shiftDay,
     addFood,

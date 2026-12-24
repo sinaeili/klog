@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "lint": "prettier -c ./src",
+    "lint:check": "prettier -c ./src",
+    "lint:write": "prettier --write ./src",
     "preview": "vite preview"
   },
   "dependencies": {
