@@ -22,6 +22,7 @@ const {
   addFood: logFood,
   addCustomFood: logCustomFood,
   updateFood,
+  removeFood,
   removeEntry,
   updateEntry,
   copyEntriesFrom,
@@ -116,6 +117,7 @@ const saveFoodEdit = (
       @add="addFood"
       @add-custom="addCustomFood"
       @update-food="updateFood"
+      @remove-food="removeFood"
     />
     <CopyFoodModal
       v-if="showCopyModal"

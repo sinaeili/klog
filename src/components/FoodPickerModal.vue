@@ -8,6 +8,7 @@ const emit = defineEmits<{
   add: [food: Food, amount: number]
   addCustom: [food: Omit<Food, 'id' | 'custom'>, amount: number]
   updateFood: [food: Food]
+  removeFood: [id: string]
 }>()
 
 const search = ref('')
@@ -138,6 +139,15 @@ const saveFoodEdit = () => {
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
             </svg>
+          </button>
+          <button
+            v-if="food.custom"
+            class="food-delete-icon"
+            :aria-label="`Delete ${food.name}`"
+            title="Delete custom food"
+            @click="emit('removeFood', food.id)"
+          >
+            ×
           </button>
         </div>
         <div v-if="!visibleFoods.length" class="no-results">

@@ -132,6 +132,10 @@ export function useFoodDiary() {
     )
   }
 
+  const removeFood = (id: string) => {
+    foods.value = foods.value.filter((food) => food.id !== id)
+  }
+
   const removeEntry = (id: string) => {
     entriesByDay.value[date.value] = entries.value.filter(
       (entry) => entry.id !== id,
@@ -193,6 +197,7 @@ export function useFoodDiary() {
     addFood,
     addCustomFood,
     updateFood,
+    removeFood,
     removeEntry,
     updateEntry,
     copyEntriesFrom,

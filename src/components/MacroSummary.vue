@@ -88,7 +88,7 @@ const progress = function (value: number, goal: number) {
       <label
         >Extra calories<input
           v-model.number="manualCalories"
-          type="tel"
+          type="number"
           min="0"
           step="1"
           @keydown.enter="addManual('calories')"
@@ -96,7 +96,7 @@ const progress = function (value: number, goal: number) {
       <label
         >Extra protein (g)<input
           v-model.number="manualProtein"
-          type="tel"
+          type="number"
           min="0"
           step="0.1"
           @keydown.enter="addManual('protein')"

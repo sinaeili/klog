@@ -273,6 +273,9 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .food-delete-icon {
+    @apply grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-transparent text-xl text-[#858790] hover:bg-white/[.06] hover:text-[#ff8585];
+  }
   .food-edit-title {
     @apply text-xs text-[#f4f5f7];
   }
